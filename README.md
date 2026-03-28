@@ -1,16 +1,69 @@
-# React + Vite
+# Alex Mercer — AI Engineer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A sleek, dark-themed portfolio landing page for an AI Engineer. Features smooth scroll-driven animations, a modern Vercel-inspired aesthetic, and a Telegram-integrated contact form. Built using **Subagent Driven Development (SaDD)**.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** — UI framework
+- **Vite 8** — Build tool with HMR
+- **Tailwind CSS v4** — Utility-first styling
+- **GSAP 3.14** — Scroll-triggered animations
 
-## React Compiler
+## Sections
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Section | Description |
+|---|---|
+| Hero | Animated intro with name, title, and CTA |
+| About / Skills | Bio and technical skill badges |
+| Projects | Featured work with links and descriptions |
+| Experience | Professional timeline |
+| Testimonials | Colleague and client quotes |
+| Contact | Form that sends messages via Telegram bot |
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Install dependencies
+npm install
+
+# Start dev server (http://localhost:5173)
+npm run dev
+
+# Production build
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── HeroSection.jsx
+│   ├── AboutSection.jsx
+│   ├── ProjectsSection.jsx
+│   ├── ExperienceSection.jsx
+│   ├── TestimonialsSection.jsx
+│   ├── ContactSection.jsx
+│   ├── Header.jsx
+│   ├── Footer.jsx
+│   └── ui/                  # Reusable UI primitives
+├── constants/
+│   ├── data.js              # Section content and copy
+│   └── designTokens.js      # Shared design tokens
+├── hooks/                   # Custom React hooks
+├── App.jsx                  # Root layout and section composition
+└── main.jsx                 # Entry point
+```
+
+## Deployment
+
+Hosted on **Cloudflare Pages**. Pushes to the `prod` branch trigger an automatic build and deploy.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Branch | `prod` |
