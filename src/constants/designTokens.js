@@ -1,0 +1,10 @@
+export const SECTION_CLASSES = 'py-24 md:py-32 px-6 md:px-8';
+export const CONTAINER_CLASSES = 'max-w-6xl mx-auto';
+export const CARD_CLASSES = 'bg-[#111] border border-[#222] rounded-xl p-6 hover:border-[#333] transition-colors duration-300';
+export const BADGE_CLASSES = 'text-sm font-mono text-blue-500 uppercase tracking-widest mb-4';
+export const HEADING_CLASSES = 'text-4xl md:text-5xl font-bold tracking-tight text-[#ededed]';
+export const SUBHEADING_CLASSES = 'text-lg md:text-xl text-[#a1a1a1] mt-4 max-w-2xl';
+export const GRADIENT_TEXT_CLASSES = 'bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent';
+export const BUTTON_PRIMARY_CLASSES = 'bg-white text-black font-medium px-6 py-3 rounded-full hover:bg-gray-200 transition-colors duration-200 cursor-pointer';
+export const BUTTON_SECONDARY_CLASSES = 'border border-[#333] text-[#ededed] font-medium px-6 py-3 rounded-full hover:bg-[#111] transition-colors duration-200 cursor-pointer';
+export const TAG_CLASSES = 'text-xs font-mono px-2.5 py-1 rounded-full bg-[#1a1a1a] text-[#a1a1a1] border border-[#222]';
