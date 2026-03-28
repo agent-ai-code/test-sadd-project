@@ -67,3 +67,7 @@ Hosted on **Cloudflare Pages**. Pushes to the `prod` branch trigger an automatic
 | Build command | `npm run build` |
 | Output directory | `dist` |
 | Branch | `prod` |
+
+## License
+
+MIT
