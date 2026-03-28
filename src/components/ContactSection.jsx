@@ -28,6 +28,8 @@ export default function ContactSection() {
     };
 
     console.log(payload);
+    setEmail('');
+    setMessage('');
     setSent(true);
   };
 

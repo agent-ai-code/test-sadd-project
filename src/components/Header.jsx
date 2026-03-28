@@ -6,7 +6,7 @@ import { useSmoothScroll } from '../hooks/useSmoothScroll.js';
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
-  const { scrollTo } = useSmoothScroll();
+  const scrollTo = useSmoothScroll();
 
   useEffect(() => {
     gsap.fromTo(
