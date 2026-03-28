@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
 import { HERO_DATA } from '../constants/data';
 import Button from './ui/Button';
@@ -14,6 +14,29 @@ export default function HeroSection() {
   const buttonsRef = useRef(null);
   const glowRef = useRef(null);
   const chevronRef = useRef(null);
+  const starsRef = useRef(null);
+
+  // Generate random star positions (stable across re-renders)
+  const stars = useMemo(() => {
+    const seed = 42;
+    const mulberry32 = (a) => {
+      return () => {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    };
+    const rand = mulberry32(seed);
+    return Array.from({ length: 100 }, () => ({
+      top: rand() * 100,
+      left: rand() * 100,
+      size: 1 + rand(),
+      opacity: 0.1 + rand() * 0.3,
+      delay: rand() * 4,
+      color: rand() > 0.5 ? 'rgba(255,255,255,' : 'rgba(147,197,253,',
+    }));
+  }, []);
 
   useEffect(() => {
     const elements = [
@@ -50,13 +73,52 @@ export default function HeroSection() {
       yoyo: true,
       repeat: -1,
     });
-  }, []);
+
+    // Subtle twinkle animation on star dots
+    if (starsRef.current) {
+      const starEls = starsRef.current.children;
+      Array.from(starEls).forEach((el, i) => {
+        gsap.to(el, {
+          opacity: parseFloat(el.style.opacity) * 0.3,
+          duration: 2 + Math.random() * 3,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: stars[i]?.delay || 0,
+        });
+      });
+    }
+  }, [stars]);
 
   return (
     <section
       id="hero"
       className="min-h-screen flex flex-col items-center justify-center text-center px-6 relative"
     >
+      {/* Starfield background dots */}
+      <div
+        ref={starsRef}
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        style={{ zIndex: 0 }}
+        aria-hidden="true"
+      >
+        {stars.map((star, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              top: `${star.top}%`,
+              left: `${star.left}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              borderRadius: '50%',
+              backgroundColor: `${star.color}${star.opacity})`,
+              opacity: star.opacity,
+            }}
+          />
+        ))}
+      </div>
+
       {/* Radial gradient glow */}
       <div
         ref={glowRef}
