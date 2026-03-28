@@ -9,7 +9,7 @@ export function useSmoothScroll() {
     const target = document.getElementById(sectionId);
     if (!target) return;
     gsap.to(window, {
-      duration: 1,
+      duration: 0.6,
       scrollTo: { y: target, offsetY: 80 },
       ease: 'power3.inOut',
     });
