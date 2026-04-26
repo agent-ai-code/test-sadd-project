@@ -122,7 +122,7 @@ export default function HeroSection() {
       {/* Radial gradient glow */}
       <div
         ref={glowRef}
-        className="absolute bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.15),transparent_70%)] w-[600px] h-[600px] pointer-events-none"
+        className="absolute bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.15),transparent_70%)] w-[850px] h-[700px] pointer-events-none"
       />
 
       {/* Content */}
